@@ -66,29 +66,44 @@ src/
 ### Prerequisites
 
 - Rust (stable) — [install via rustup](https://rustup.rs)
+- `sqlite3` CLI — comes pre-installed on macOS/Linux
 
-### Run
+### Setup & Run
 
 ```bash
 git clone https://github.com/your-username/rust-rest-api.git
 cd rust-rest-api
-cargo run
+
+# 1. create the database
+make db
+
+# 2. start the server
+make run
 ```
 
 Server starts on `http://0.0.0.0:4000`
 
-### Create the database table
+### Makefile Commands
+
+| Command | Description |
+|---|---|
+| `make db` | Creates `todo.db` with the todo table |
+| `make run` | Runs the server via `cargo run` |
+| `make build` | Builds a release binary |
+| `make clean` | Deletes `todo.db` and runs `cargo clean` |
+
+### Database Schema
 
 ```sql
-CREATE TABLE todo (
-  id          UUID,
-  title       TEXT,
+CREATE TABLE IF NOT EXISTS todo (
+  id          TEXT PRIMARY KEY,
+  title       TEXT NOT NULL,
   description TEXT,
-  status      TEXT,
-  priority    TEXT,
-  created_at  DATETIME,
-  updated_at  DATETIME,
-  deleted     BOOLEAN
+  status      TEXT NOT NULL DEFAULT 'Pending',
+  priority    TEXT NOT NULL DEFAULT 'Low',
+  created_at  DATETIME NOT NULL,
+  updated_at  DATETIME NOT NULL,
+  deleted     INTEGER NOT NULL DEFAULT 0
 );
 ```
 
